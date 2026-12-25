@@ -1,0 +1,171 @@
+/* The two sides of a round. `--hcb-c0` and `--hcb-c1` are the colors of the uniform. */
+
+.hcb .hcb-match {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 8px;
+  margin: 8px 28px 6px;
+}
+
+.hcb .hcb-coat {
+  border-radius: var(--hcb-r);
+  scroll-margin: 90px;
+}
+
+.hcb .hcb-coat-b {
+  width: 100%;
+  height: 100%;
+  min-height: 92px;
+  padding: 6px 16px;
+  border: 0;
+  background: linear-gradient(120deg, var(--hcb-c0), var(--hcb-c1));
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  gap: 16px;
+  justify-content: flex-start;
+}
+
+.hcb .hcb-coat.hcb-def .hcb-coat-b {
+  flex-direction: row-reverse;
+  background: linear-gradient(240deg, var(--hcb-c0), var(--hcb-c1));
+}
+
+.hcb .hcb-coat-b::before,
+.hcb .hcb-coat-b::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 240%;
+  top: -70%;
+  inset-inline-end: 26%;
+  background: #fff;
+  opacity: 0.075;
+  transform: rotate(38deg);
+}
+
+.hcb .hcb-coat-b::after {
+  transform: rotate(-38deg);
+}
+
+.hcb .hcb-def .hcb-coat-b::before,
+.hcb .hcb-def .hcb-coat-b::after {
+  inset-inline: 26% auto;
+}
+
+.hcb .hcb-coat-b:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.hcb .hcb-coat-b:disabled > .hcb-ic:last-child {
+  display: none;
+}
+
+.hcb .hcb-coat-b > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hcb .hcb-coat-b > .hcb-ic:last-child {
+  color: rgba(255, 255, 255, 0.75);
+  margin-inline-start: auto;
+}
+
+.hcb .hcb-def .hcb-coat-b > .hcb-ic:last-child {
+  margin-inline: 0 auto;
+}
+
+.hcb .hcb-coat-t {
+  display: grid;
+  gap: 1px;
+}
+
+.hcb .hcb-def .hcb-coat-t {
+  text-align: end;
+}
+
+.hcb .hcb-coat-t b {
+  font: var(--hcb-head-w) calc(25px * var(--hcb-head-scale))/1.1 var(--hcb-head);
+  font-stretch: var(--hcb-head-s);
+}
+
+.hcb .hcb-coat-t small {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hcb .hcb-coat .hcb-cock {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.hcb .hcb-swap {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 5px;
+  width: 104px;
+  border: 1px solid var(--hcb-line2);
+  border-radius: var(--hcb-r);
+  background: var(--hcb-raise);
+  font-weight: 500;
+  font-size: 13.5px;
+}
+
+.hcb .hcb-swap:hover:not(:disabled) {
+  background: var(--hcb-hover);
+}
+
+.hcb .hcb-swap:disabled {
+  opacity: 0.4;
+}
+
+.hcb .hcb-swap .hcb-ic {
+  color: var(--hcb-acc);
+}
+
+.hcb .hcb-swap:active .hcb-ic {
+  transform: rotate(180deg);
+  transition: transform 0.2s;
+}
+
+@container hcb-detail (max-width: 700px) {
+  .hcb .hcb-match {
+    margin-inline: 20px;
+  }
+  .hcb .hcb-swap {
+    width: 84px;
+  }
+  .hcb .hcb-coat-b {
+    min-height: 84px;
+    padding-inline: 12px;
+    gap: 11px;
+  }
+  .hcb .hcb-coat-t b {
+    font-size: calc(21px * var(--hcb-head-scale));
+  }
+}
+
+@container hcb-detail (max-width: 560px) {
+  .hcb .hcb-match {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hcb .hcb-match .hcb-swap {
+    grid-row: 2;
+    grid-column: 1/-1;
+    width: auto;
+    height: 44px;
+    grid-auto-flow: column;
+    align-items: center;
+  }
+  .hcb .hcb-coat-b {
+    min-height: 86px;
+    padding-inline: 11px;
+    gap: 10px;
+  }
+  .hcb .hcb-coat-b > .hcb-ic:last-child {
+    display: none;
+  }
+  .hcb .hcb-coat-t b {
+    font-size: calc(19px * var(--hcb-head-scale));
+  }
+}

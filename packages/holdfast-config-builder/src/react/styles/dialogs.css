@@ -1,0 +1,395 @@
+/* Dialogs, and what is only in one of them: starting points, copying rules, shared rules, search. */
+
+.hcb .hcb-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(7, 10, 12, 0.68);
+}
+
+.hcb .hcb-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(660px, 100%);
+  max-height: 100%;
+  background: var(--hcb-panel);
+  border: 1px solid var(--hcb-line2);
+  border-radius: calc(var(--hcb-r) + 3px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  animation: hcb-pop 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes hcb-pop {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+
+.hcb .hcb-md-h {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 12px 14px 22px;
+  border-bottom: 1px solid var(--hcb-line);
+}
+
+.hcb .hcb-md-h > div:first-child {
+  flex: 1;
+}
+
+.hcb .hcb-md-h h2 {
+  font-size: calc(21px * var(--hcb-head-scale));
+}
+
+.hcb .hcb-md-h p {
+  color: var(--hcb-ink2);
+  padding-top: 3px;
+}
+
+.hcb .hcb-md-b {
+  flex: 1;
+  overflow: auto;
+  padding: 18px 22px 22px;
+  min-height: 0;
+}
+
+/* The dialog around it would cut the ring off. */
+.hcb .hcb-md-b:focus-visible {
+  outline-offset: -2px;
+}
+
+.hcb .hcb-md-f {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 12px 22px;
+  border-top: 1px solid var(--hcb-line);
+  background: var(--hcb-raise);
+}
+
+.hcb .hcb-md-f > p {
+  flex: 1;
+  color: var(--hcb-ink2);
+}
+
+.hcb .hcb-md-b > h3 {
+  font-size: calc(16.5px * var(--hcb-head-scale));
+  padding: 20px 0 6px;
+}
+
+.hcb .hcb-new {
+  width: min(860px, 100%);
+}
+
+.hcb .hcb-new .hcb-note {
+  margin-bottom: 16px;
+}
+
+.hcb .hcb-open .hcb-note {
+  margin-bottom: 8px;
+}
+
+.hcb .hcb-starts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+  gap: 14px;
+}
+
+.hcb .hcb-start {
+  --hcb-under: var(--hcb-raise);
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  padding: 0 0 14px;
+  border: 1px solid var(--hcb-line2);
+  border-radius: var(--hcb-r);
+  background: var(--hcb-under);
+  text-align: start;
+  overflow: hidden;
+}
+
+.hcb .hcb-start:hover {
+  --hcb-under: var(--hcb-hover);
+  border-color: var(--hcb-ink3);
+}
+
+.hcb .hcb-start.hcb-on {
+  box-shadow: 0 0 0 2px var(--hcb-acc);
+}
+
+.hcb .hcb-start > b {
+  font: var(--hcb-head-w) calc(18px * var(--hcb-head-scale))/1.2 var(--hcb-head);
+  font-stretch: var(--hcb-head-s);
+  padding: 10px 14px 0;
+}
+
+/* In a wide box the pictures are higher and reach behind the name, so they fade out there. */
+.hcb .hcb-tri + b {
+  z-index: 1;
+  background: linear-gradient(transparent, var(--hcb-under) 14px);
+}
+
+.hcb .hcb-start small {
+  color: var(--hcb-ink2);
+  padding-inline: 14px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.hcb .hcb-tri {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+  height: 112px;
+}
+
+.hcb .hcb-tri .hcb-pic {
+  width: 100%;
+  height: 100%;
+}
+
+.hcb .hcb-tri .hcb-pic:first-child {
+  grid-row: 1/3;
+}
+
+.hcb .hcb-start.hcb-plain {
+  --hcb-under: transparent;
+  border-style: dashed;
+  padding-top: 14px;
+}
+
+.hcb .hcb-start.hcb-plain .hcb-ic {
+  margin-inline: 14px;
+  color: var(--hcb-acc);
+}
+
+.hcb .hcb-cp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.hcb .hcb-copy {
+  width: min(820px, 100%);
+}
+
+.hcb .hcb-cp-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 600;
+  padding-bottom: 6px;
+}
+
+.hcb .hcb-cp-l {
+  max-height: 300px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hcb-line2) transparent;
+}
+
+.hcb .hcb-cp-c:first-child small {
+  text-align: end;
+}
+
+.hcb .hcb-who-l {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.hcb .hcb-who-l li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.hcb .hcb-who-l .hcb-pic {
+  width: 60px;
+  height: 38px;
+  border-radius: 3px;
+  flex: none;
+}
+
+.hcb .hcb-who-l span {
+  display: grid;
+  line-height: 1.25;
+}
+
+.hcb .hcb-who-l small {
+  color: var(--hcb-ink2);
+}
+
+.hcb .hcb-who-l .hcb-me b {
+  color: var(--hcb-acc);
+}
+
+.hcb .hcb-ways {
+  display: grid;
+  gap: 8px;
+  padding-top: 18px;
+}
+
+.hcb .hcb-ways button {
+  display: grid;
+  gap: 2px;
+  padding: 12px 15px;
+  border: 1px solid var(--hcb-line2);
+  border-radius: var(--hcb-r);
+  background: var(--hcb-raise);
+  text-align: start;
+}
+
+.hcb .hcb-ways button:hover {
+  background: var(--hcb-hover);
+  border-color: var(--hcb-ink3);
+}
+
+.hcb .hcb-ways small {
+  color: var(--hcb-ink2);
+  font-size: 14px;
+}
+
+.hcb .hcb-finder {
+  width: min(680px, 100%);
+  height: min(620px, 100%);
+}
+
+.hcb .hcb-finder .hcb-md-b {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 0;
+}
+
+.hcb .hcb-finder .hcb-find {
+  height: 44px;
+  flex: none;
+}
+
+.hcb .hcb-finder ul {
+  flex: 1;
+  overflow: auto;
+  padding-block: 8px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hcb-line2) transparent;
+}
+
+.hcb .hcb-finder li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 10px;
+  border-radius: var(--hcb-r);
+  cursor: pointer;
+}
+
+.hcb .hcb-finder li.hcb-on {
+  background: var(--hcb-hover);
+}
+
+.hcb .hcb-finder li.hcb-on :is(code, small) {
+  color: var(--hcb-ink2);
+}
+
+.hcb .hcb-finder li.hcb-off {
+  cursor: default;
+}
+
+.hcb .hcb-finder li.hcb-off b {
+  color: var(--hcb-ink3);
+}
+
+.hcb .hcb-finder li > span {
+  display: grid;
+}
+
+.hcb .hcb-finder li > span:last-child {
+  text-align: end;
+  color: var(--hcb-ink2);
+  font-size: 14px;
+}
+
+.hcb .hcb-finder code,
+.hcb .hcb-finder small {
+  color: var(--hcb-ink3);
+}
+
+/* Over everything, while files are dragged over the editor. */
+.hcb .hcb-dropzone {
+  position: absolute;
+  inset: 10px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--hcb-acc);
+  border-radius: calc(var(--hcb-r) + 3px);
+  background: rgba(7, 10, 12, 0.93);
+  color: #fff;
+  pointer-events: none;
+}
+
+.hcb .hcb-dropzone[hidden] {
+  display: none;
+}
+
+.hcb .hcb-dropzone p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  font: var(--hcb-head-w) calc(21px * var(--hcb-head-scale)) / 1.2 var(--hcb-head);
+}
+
+@container hcb (max-width: 659.49px) {
+  .hcb.hcb .hcb-shade {
+    padding: 0;
+  }
+  .hcb.hcb .hcb-modal {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+  .hcb.hcb .hcb-md-h {
+    padding: 10px 6px 10px 16px;
+    flex-wrap: wrap;
+  }
+  .hcb.hcb .hcb-md-h h2 {
+    font-size: calc(19px * var(--hcb-head-scale));
+    padding-top: 8px;
+  }
+  .hcb.hcb .hcb-md-b {
+    padding: 14px 16px 22px;
+  }
+  .hcb.hcb .hcb-md-f {
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    flex-wrap: wrap;
+  }
+  .hcb.hcb .hcb-md-f > .hcb-pri {
+    flex: 1;
+  }
+  .hcb.hcb .hcb-cp {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hcb.hcb .hcb-cp-l {
+    max-height: none;
+  }
+  .hcb.hcb .hcb-starts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hcb.hcb .hcb-finder li {
+    padding-block: 10px;
+    align-items: flex-start;
+  }
+  .hcb.hcb .hcb-finder li code {
+    font-size: 13px;
+  }
+}

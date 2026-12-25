@@ -1,0 +1,71 @@
+/* What just happened, with "Undo". */
+
+.hcb .hcb-toast {
+  position: absolute;
+  z-index: 35;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 32px);
+  width: max-content;
+  padding: 7px 7px 7px 16px;
+  background: #eef3f2;
+  color: #172024;
+  border-radius: calc(var(--hcb-r) + 2px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  animation: hcb-toast 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.hcb .hcb-toast[hidden] {
+  display: none;
+}
+
+@keyframes hcb-toast {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+.hcb .hcb-toast span {
+  padding-block: 4px;
+}
+
+.hcb .hcb-toast button {
+  border: 0;
+  background: none;
+  color: #0f5a49;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: var(--hcb-r);
+}
+
+.hcb .hcb-toast button:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.hcb .hcb-toast .hcb-x {
+  color: #4c5a60;
+  padding: 6px;
+}
+
+.hcb .hcb-toast button:focus-visible {
+  outline-color: #0f5a49;
+}
+
+@container hcb (max-width: 659.49px) {
+  .hcb.hcb .hcb-toast {
+    bottom: 84px;
+  }
+  .hcb.hcb .hcb-toast button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  /* The room to press goes to the edge, so that the text keeps its own. */
+  .hcb.hcb .hcb-toast .hcb-x {
+    margin-inline-end: -7px;
+  }
+}

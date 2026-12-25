@@ -1,0 +1,251 @@
+/* "What if we have 25 players?" with its scale. `--hcb-n` is the place on the scale, from 0 to 1. */
+
+.hcb .hcb-what-q,
+.hcb .hcb-what-a {
+  margin-inline: 14px;
+}
+
+.hcb .hcb-what-q {
+  margin-top: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.hcb .hcb-what-l {
+  white-space: nowrap;
+}
+
+.hcb .hcb-what-q input {
+  width: 3.4em;
+  height: 30px;
+  margin-inline: 3px;
+  border: 1px solid var(--hcb-line2);
+  border-radius: var(--hcb-r);
+  background: var(--hcb-deep);
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.hcb .hcb-what-q input:focus-visible {
+  outline: 0;
+  border-color: var(--hcb-acc);
+}
+
+.hcb .hcb-tries {
+  display: inline-flex;
+  gap: 4px;
+  flex: none;
+}
+
+.hcb .hcb-try {
+  height: 30px;
+  min-width: 36px;
+  border: 1px solid var(--hcb-line2);
+  border-radius: var(--hcb-r);
+  background: none;
+  color: var(--hcb-ink2);
+  font-variant-numeric: tabular-nums;
+}
+
+.hcb .hcb-try:hover {
+  background: var(--hcb-hover);
+  color: var(--hcb-ink);
+}
+
+.hcb .hcb-try.hcb-on {
+  border-color: var(--hcb-acc);
+  color: var(--hcb-acc);
+}
+
+.hcb .hcb-what-a {
+  font-size: 14px;
+  margin-top: 9px;
+  min-height: 2.9em;
+  color: var(--hcb-ink3);
+}
+
+.hcb .hcb-what-a p {
+  display: inline;
+}
+
+.hcb .hcb-what-a p:first-child {
+  color: var(--hcb-ink2);
+}
+
+.hcb .hcb-what-a b {
+  color: var(--hcb-ink);
+}
+
+.hcb .hcb-what-a .hcb-btn {
+  margin: 8px 0 2px;
+  white-space: normal;
+  height: auto;
+  min-height: 32px;
+  padding-block: 5px;
+  text-align: start;
+  display: flex;
+}
+
+.hcb .hcb-what-t {
+  position: relative;
+  height: 46px;
+  top: 0;
+}
+
+.hcb .hcb-what-a + .hcb-scale {
+  padding-top: 8px;
+}
+
+.hcb .hcb-what-t::after {
+  content: "";
+  position: absolute;
+  top: 25px;
+  bottom: -1px;
+  left: calc(100% * var(--hcb-n));
+  width: 1px;
+  background: var(--hcb-acc);
+  opacity: 0.5;
+}
+
+.hcb .hcb-track {
+  position: absolute;
+  inset: 7px 0 auto;
+  height: 6px;
+}
+
+.hcb .hcb-track i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--hcb-line2);
+  border-inline-end: 2px solid var(--hcb-panel);
+}
+
+.hcb .hcb-track i:last-child {
+  border: 0;
+}
+
+.hcb .hcb-track i.hcb-on {
+  background: var(--hcb-acc);
+}
+
+.hcb .hcb-what-t input {
+  appearance: none;
+  position: absolute;
+  z-index: 3;
+  top: -2px;
+  left: -17px;
+  width: calc(100% + 34px);
+  height: 24px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.hcb .hcb-what-t input::-webkit-slider-thumb {
+  appearance: none;
+  width: 34px;
+  height: 24px;
+  background: none;
+  border: 0;
+  cursor: grab;
+}
+
+.hcb .hcb-what-t input::-moz-range-track {
+  background: none;
+}
+
+.hcb .hcb-what-t input::-moz-range-thumb {
+  width: 34px;
+  height: 24px;
+  background: none;
+  border: 0;
+  cursor: grab;
+}
+
+.hcb .hcb-what-t input:focus-visible {
+  outline: 0;
+}
+
+.hcb .hcb-knob {
+  position: absolute;
+  z-index: 2;
+  top: -1px;
+  left: clamp(0px, calc(100% * var(--hcb-n)), calc(100% - 3px));
+  transform: translateX(-50%);
+  min-width: 28px;
+  height: 22px;
+  padding-inline: 5px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--hcb-r);
+  background: var(--hcb-ink);
+  color: var(--hcb-bg);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  box-shadow:
+    0 0 0 3px var(--hcb-panel),
+    0 0 0 4.5px var(--hcb-acc);
+  pointer-events: none;
+}
+
+.hcb .hcb-what-t input:focus-visible + .hcb-knob {
+  box-shadow:
+    0 0 0 3px var(--hcb-panel),
+    0 0 0 6px var(--hcb-acc);
+}
+
+.hcb .hcb-ticks {
+  position: absolute;
+  z-index: 1;
+  top: 22px;
+  left: 0;
+  right: 0;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--hcb-ink3);
+  font-variant-numeric: tabular-nums;
+}
+
+.hcb .hcb-ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+  background: var(--hcb-panel);
+  padding-inline: 3px;
+}
+
+@container hcb-rot (max-width: 364px) {
+  .hcb .hcb-what-a {
+    min-height: 4.35em;
+  }
+}
+
+@container hcb-rot (max-height: 600px) {
+  .hcb .hcb-what {
+    display: contents;
+  }
+}
+
+@container hcb (max-width: 659.49px) {
+  .hcb.hcb :is(.hcb-what-q input, .hcb-try) {
+    height: 40px;
+  }
+  .hcb.hcb .hcb-try {
+    min-width: 44px;
+  }
+  .hcb.hcb .hcb-what-t {
+    height: 50px;
+  }
+  .hcb.hcb .hcb-what-t input {
+    height: 36px;
+    top: -8px;
+  }
+  .hcb.hcb .hcb-what-t input::-webkit-slider-thumb {
+    height: 36px;
+  }
+}

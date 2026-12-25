@@ -1,0 +1,130 @@
+/* The list of rounds without its rows: the button for the server, the heading and "Add map". */
+
+.hcb .hcb-srv {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--hcb-line);
+  background: none;
+  text-align: start;
+  flex: none;
+}
+
+.hcb .hcb-srv > .hcb-ic {
+  color: var(--hcb-ink3);
+}
+
+.hcb .hcb-srv span:not(.hcb-tag) {
+  flex: 1;
+}
+
+.hcb .hcb-srv b,
+.hcb .hcb-srv small {
+  display: block;
+}
+
+.hcb .hcb-srv small {
+  color: var(--hcb-ink2);
+}
+
+.hcb .hcb-srv:hover {
+  background: var(--hcb-hover);
+}
+
+.hcb .hcb-srv.hcb-on {
+  background: var(--hcb-sel);
+  box-shadow: inset 0 0 0 1.5px var(--hcb-acc);
+}
+
+.hcb .hcb-srv:focus-visible {
+  outline-offset: -4px;
+}
+
+.hcb .hcb-scroll {
+  flex: 1;
+  overflow: hidden auto;
+  min-height: 0;
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hcb-line2) transparent;
+}
+
+.hcb .hcb-top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--hcb-panel);
+}
+
+.hcb .hcb-scale {
+  padding-inline: 14px;
+  background: var(--hcb-panel);
+  border-bottom: 1px solid var(--hcb-line);
+}
+
+.hcb .hcb-rot-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  padding: 14px 14px 0;
+}
+
+.hcb .hcb-rot-h h2 {
+  font-size: calc(19px * var(--hcb-head-scale));
+}
+
+.hcb .hcb-rot-h span {
+  color: var(--hcb-ink2);
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.hcb .hcb-addw {
+  position: sticky;
+  bottom: 0;
+  padding: 10px 14px 14px;
+  background: linear-gradient(transparent, var(--hcb-panel) 12px);
+  z-index: 4;
+}
+
+.hcb .hcb-addm {
+  width: 100%;
+  height: 40px;
+  border-style: dashed;
+}
+
+@container hcb-rot (max-height: 600px) {
+  .hcb .hcb-top {
+    display: contents;
+  }
+  .hcb .hcb-scale {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+}
+
+@container hcb (max-width: 659.49px) {
+  .hcb.hcb .hcb-addw {
+    display: none;
+  }
+  /* The last round can come out from under a message. */
+  .hcb.hcb .hcb-scroll {
+    padding-bottom: 90px;
+  }
+  .hcb.hcb :is(.hcb-top, .hcb-what) {
+    display: contents;
+  }
+  .hcb.hcb .hcb-scale {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  .hcb.hcb .hcb-scale {
+    padding-top: 14px;
+  }
+}

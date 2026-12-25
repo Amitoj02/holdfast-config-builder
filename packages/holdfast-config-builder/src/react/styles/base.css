@@ -1,0 +1,237 @@
+/*
+ * Colors, fonts and corners. Change the look of the editor by setting these on `.hcb`. They are in
+ * `:where()`, so that the rules of a page win in any order of the style sheets.
+ */
+:where(.hcb) {
+  --hcb-bg: #161b1f;
+  --hcb-panel: #1b2125;
+  --hcb-raise: #242b30;
+  --hcb-hover: #2c353b;
+  --hcb-sel: #25302f;
+  --hcb-rowh: #20272c;
+  --hcb-deep: #11161a;
+  --hcb-line: #2d363c;
+  --hcb-line2: #414d55;
+  --hcb-ink: #e9eeed;
+  --hcb-ink2: #b6c0c3;
+  --hcb-ink3: #94a0a5;
+  --hcb-acc: #93cdbd;
+  --hcb-acc-ink: #0f211c;
+  --hcb-acc-soft: rgba(147, 205, 189, 0.13);
+  --hcb-bar: #64737b;
+  --hcb-bad: #f09a8a;
+  --hcb-bad-soft: rgba(224, 107, 88, 0.13);
+  --hcb-warn: #e6bd78;
+  --hcb-warn-soft: rgba(224, 172, 88, 0.11);
+  --hcb-good: #9fd0a4;
+
+  /* The main button, a switch that is on, and values in the text of the config. */
+  --hcb-pri: var(--hcb-acc);
+  --hcb-pri-h: #a9dccd;
+  --hcb-tog: var(--hcb-acc);
+  --hcb-tog-k: var(--hcb-acc-ink);
+  --hcb-code-v: #c9e2d8;
+
+  --hcb-body: "Archivo Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hcb-head: "Archivo Variable", "Arial Narrow", system-ui, sans-serif;
+  --hcb-mono: "JetBrains Mono Variable", ui-monospace, Menlo, monospace;
+  --hcb-head-w: 600;
+  --hcb-head-s: 88%;
+  /* For a heading font that looks smaller or larger than others of the same size. */
+  --hcb-head-scale: 1;
+  --hcb-size: 14.5px;
+  --hcb-size-narrow: 15px;
+  --hcb-r: 4px;
+}
+
+/*
+ * The editor fills the element around it, and sizes itself by its own width: below 660 px it shows
+ * one page at a time, below 1080 px it has less room for the list. The state has the same numbers.
+ */
+.hcb {
+  all: initial;
+  display: block;
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  /* A hidden overflow could still be scrolled, by giving the focus to something at the edge. */
+  overflow: clip;
+  container: hcb / inline-size;
+  visibility: inherit;
+  pointer-events: inherit;
+  direction: ltr;
+  background: var(--hcb-bg);
+  color: var(--hcb-ink);
+  font: 400 var(--hcb-size) / 1.45 var(--hcb-body);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+/*
+ * A page around the editor has rules for elements, such as a margin for every paragraph. These take
+ * them all back, also for selectors with a class in them. The rules of the editor have the same
+ * weight or more and come later. What the page itself puts into a slot keeps the page's look, and
+ * drawings keep the values from their attributes.
+ */
+.hcb.hcb :where(:not(svg, svg *, .hcb-slot *)),
+.hcb.hcb :where(:not(svg, svg *, .hcb-slot *))::before,
+.hcb.hcb :where(:not(svg, svg *, .hcb-slot *))::after {
+  all: revert;
+}
+
+.hcb.hcb :where(:not(svg, svg *, .hcb-slot *)) {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.hcb.hcb :where(h2, h3, p, ul, ol):where(:not(.hcb-slot *)) {
+  margin: 0;
+  padding: 0;
+}
+
+.hcb.hcb :where(ul, ol):where(:not(.hcb-slot *)) {
+  list-style: none;
+}
+
+.hcb.hcb :where(h2, h3):where(:not(.hcb-slot *)) {
+  font-family: var(--hcb-head);
+  font-weight: var(--hcb-head-w);
+  font-stretch: var(--hcb-head-s);
+  line-height: 1.15;
+  letter-spacing: 0.002em;
+}
+
+.hcb.hcb :where(button, input, textarea):where(:not(.hcb-slot *)) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+.hcb.hcb :where(button):where(:not(.hcb-slot *)) {
+  cursor: pointer;
+}
+
+.hcb.hcb :where(button:disabled):where(:not(.hcb-slot *)) {
+  cursor: default;
+}
+
+.hcb.hcb :where(b):where(:not(.hcb-slot *)) {
+  font-weight: 600;
+}
+
+.hcb.hcb :where(small):where(:not(.hcb-slot *)) {
+  font-size: 13px;
+}
+
+.hcb.hcb :where(code):where(:not(.hcb-slot *)) {
+  font: 13px/1.5 var(--hcb-mono);
+  overflow-wrap: anywhere;
+}
+
+.hcb.hcb :where(:focus):where(:not(.hcb-slot *)) {
+  outline: 0;
+}
+
+.hcb.hcb :where(:focus-visible):where(:not(.hcb-slot *)) {
+  outline: 2px solid var(--hcb-acc);
+  outline-offset: 2px;
+}
+
+/* These get the focus from the editor, not from a person who has to see where it is. */
+.hcb.hcb :is(h2, .hcb-modal, .hcb-pop):focus-visible {
+  outline: 0;
+}
+
+.hcb ::placeholder {
+  color: var(--hcb-ink3);
+  opacity: 1;
+}
+
+/* The size of an icon and a flag is a variable, because a page may give every drawing a size. */
+.hcb .hcb-ic,
+.hcb .hcb-cock {
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--hcb-w);
+  height: var(--hcb-h);
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  overflow: hidden;
+}
+
+.hcb .hcb-cock {
+  fill: none;
+  border-radius: 2px;
+  outline: 1px solid rgba(255, 255, 255, 0.2);
+  outline-offset: -1px;
+}
+
+/* The two halves of the flag of an alliance. */
+.hcb .hcb-cock svg {
+  width: 30px;
+  height: 40px;
+  max-width: none;
+}
+
+.hcb .hcb-ic,
+.hcb svg.hcb-pic {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The picture of a map, or a plain panel when there is none. */
+.hcb .hcb-pic {
+  display: block;
+  object-fit: cover;
+  background: var(--hcb-raise);
+  user-select: none;
+}
+
+.hcb svg.hcb-pic {
+  box-sizing: border-box;
+  max-width: none;
+  margin: 0;
+  color: var(--hcb-ink3);
+}
+
+/* For screen readers only. */
+.hcb .hcb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hcb .hcb-gap {
+  flex: 1;
+}
+
+/* Everything except dialogs, menus and messages. */
+.hcb .hcb-under {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Half a pixel, because the width that the state goes by is rounded. */
+@container hcb (max-width: 659.49px) {
+  .hcb.hcb > :where(*) {
+    font-size: var(--hcb-size-narrow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hcb.hcb *,
+  .hcb.hcb *::before,
+  .hcb.hcb *::after {
+    animation-duration: 0.01ms !important;
+    transition: none !important;
+  }
+}

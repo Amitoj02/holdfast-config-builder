@@ -1,0 +1,85 @@
+/* The list on the left and what is selected on the right. On phones one covers the other. */
+
+.hcb .hcb-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  position: relative;
+}
+
+.hcb .hcb-panes {
+  flex: 1;
+  display: flex;
+  position: relative;
+  min-height: 0;
+}
+
+.hcb .hcb-rot {
+  container: hcb-rot/size;
+  width: 384px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  background: var(--hcb-panel);
+  border-inline-end: 1px solid var(--hcb-line);
+}
+
+@container hcb (min-width: 659.5px) and (max-width: 1079.49px) {
+  .hcb.hcb .hcb-rot {
+    width: clamp(292px, 38%, 352px);
+  }
+}
+
+.hcb .hcb-detail {
+  flex: 1;
+  overflow: auto;
+  container: hcb-detail/inline-size;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hcb-line2) transparent;
+}
+
+.hcb.hcb-push .hcb-rot {
+  width: clamp(298px, 33%, 384px);
+}
+
+@keyframes hcb-side {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+
+@container hcb (max-width: 659.49px) {
+  .hcb.hcb :is(.hcb-rot, .hcb-detail) {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    border: 0;
+  }
+  .hcb.hcb .hcb-panes .hcb-detail {
+    transition: none;
+  }
+  .hcb.hcb .hcb-panes.hcb-at-list .hcb-detail,
+  .hcb.hcb .hcb-panes.hcb-at-detail .hcb-rot {
+    visibility: hidden;
+  }
+  .hcb.hcb .hcb-panes.hcb-at-detail .hcb-detail {
+    animation: hcb-side 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .hcb.hcb .hcb-panes.hcb-at-list .hcb-rot {
+    animation: hcb-back 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+@keyframes hcb-back {
+  from {
+    transform: translateX(-20px);
+    opacity: 0.3;
+  }
+}
+
+@container hcb (max-width: 659.49px) {
+  .hcb.hcb .hcb-detail.hcb-full {
+    position: static;
+  }
+}

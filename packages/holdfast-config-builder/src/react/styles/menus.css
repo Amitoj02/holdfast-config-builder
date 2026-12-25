@@ -1,0 +1,192 @@
+/* Lists and menus. On a narrow editor they come up from below as a sheet. */
+
+.hcb .hcb-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.hcb .hcb-portal {
+  pointer-events: auto;
+}
+
+.hcb .hcb-veil {
+  display: none;
+}
+
+.hcb .hcb-pop {
+  position: absolute;
+  z-index: 2;
+  overflow: auto;
+  padding: 5px;
+  background: var(--hcb-raise);
+  border: 1px solid var(--hcb-line2);
+  border-radius: calc(var(--hcb-r) + 2px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+
+.hcb .hcb-opt,
+.hcb .hcb-mi {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--hcb-r);
+  background: none;
+  text-align: start;
+  cursor: pointer;
+  color: var(--hcb-ink);
+}
+
+.hcb .hcb-opt:is(:hover, :focus-visible),
+.hcb .hcb-mi:is(:hover, :focus-visible):not(:disabled) {
+  background: var(--hcb-hover);
+  outline: 0;
+}
+
+.hcb .hcb-opt:focus-visible,
+.hcb .hcb-mi:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--hcb-acc);
+}
+
+.hcb .hcb-opt-c {
+  width: 16px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  color: var(--hcb-acc);
+  flex: none;
+}
+
+.hcb .hcb-opt-t {
+  flex: 1;
+}
+
+.hcb .hcb-opt b,
+.hcb .hcb-mi b {
+  font-weight: 500;
+  display: block;
+}
+
+.hcb .hcb-opt small,
+.hcb .hcb-mi small {
+  color: var(--hcb-ink2);
+  display: block;
+  line-height: 1.35;
+}
+
+.hcb .hcb-opt > .hcb-ic {
+  color: var(--hcb-acc);
+  margin-top: 2px;
+}
+
+.hcb .hcb-opt[aria-selected="true"] b {
+  font-weight: 600;
+}
+
+.hcb .hcb-opt[aria-disabled="true"] {
+  cursor: default;
+  background: none;
+}
+
+.hcb .hcb-opt[aria-disabled="true"] b {
+  color: var(--hcb-ink3);
+}
+
+.hcb .hcb-opt .hcb-cock {
+  margin: 1px 0;
+}
+
+.hcb .hcb-opt-h {
+  padding: 11px 10px 4px;
+  color: var(--hcb-ink3);
+  font-size: 13px;
+  border-top: 1px solid var(--hcb-line);
+  margin-top: 5px;
+}
+
+.hcb .hcb-mi.hcb-bad {
+  color: var(--hcb-bad);
+}
+
+.hcb .hcb-mi:disabled {
+  opacity: 0.42;
+}
+
+.hcb .hcb-mi .hcb-ic {
+  margin-top: 1px;
+  color: var(--hcb-ink2);
+}
+
+.hcb .hcb-mi.hcb-bad .hcb-ic {
+  color: inherit;
+}
+
+.hcb .hcb-pop-q {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--hcb-line);
+  margin-bottom: 5px;
+  color: var(--hcb-ink3);
+}
+
+.hcb .hcb-pop-q input {
+  flex: 1;
+  height: 36px;
+  border: 0;
+  background: none;
+  color: var(--hcb-ink);
+}
+
+.hcb .hcb-pop-q input:focus-visible {
+  outline: 0;
+}
+
+.hcb .hcb-pop.hcb-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 72%;
+  border-radius: 10px 10px 0 0;
+  padding: 10px 10px calc(14px + env(safe-area-inset-bottom, 0px));
+  animation: hcb-up 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.hcb .hcb-veil.hcb-on {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 9, 11, 0.6);
+}
+
+.hcb .hcb-sheet :is(.hcb-opt, .hcb-mi) {
+  padding: 12px 10px;
+}
+
+@keyframes hcb-up {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+}
+
+.hcb .hcb-tooltip {
+  position: absolute;
+  z-index: 3;
+  max-width: min(300px, calc(100% - 12px));
+  width: max-content;
+  padding: 5px 9px;
+  border-radius: var(--hcb-r);
+  background: #eef3f2;
+  color: #172024;
+  font-size: 13px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}

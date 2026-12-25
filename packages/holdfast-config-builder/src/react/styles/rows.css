@@ -1,0 +1,476 @@
+/*
+ * One round in the list. The thin line through the list is the player count. It is a background that
+ * the list moves, because a variable would make the browser look at every element of every row again.
+ */
+
+.hcb .hcb-rows {
+  --hcb-mark: color-mix(in srgb, var(--hcb-acc) 50%, transparent);
+  position: relative;
+  padding-block: 4px;
+  background: linear-gradient(var(--hcb-mark), var(--hcb-mark)) 0 0/1px 100% no-repeat;
+}
+
+.hcb .hcb-rows:empty {
+  background: none;
+}
+
+.hcb .hcb-row {
+  --hcb-rowbg: var(--hcb-panel);
+  position: relative;
+  display: grid;
+  grid-template-columns: 18px 18px 72px minmax(0, 1fr) auto;
+  grid-template-areas: "g n t w e" "g n t v x" "a a a a a";
+  align-items: start;
+  column-gap: 8px;
+  padding: 11px 14px 17px 6px;
+}
+
+.hcb .hcb-row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: auto 14px 0;
+  border-bottom: 1px solid var(--hcb-line);
+}
+
+.hcb .hcb-row > * {
+  position: relative;
+}
+
+.hcb .hcb-hit {
+  position: absolute !important;
+  inset: 2px 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 4px);
+  z-index: 1;
+  border: 0;
+  background: none;
+  border-radius: var(--hcb-r);
+}
+
+.hcb .hcb-row.hcb-on {
+  --hcb-rowbg: var(--hcb-sel);
+  background: var(--hcb-sel);
+}
+
+@media (hover: hover) {
+  .hcb .hcb-row:not(.hcb-on):hover {
+    --hcb-rowbg: var(--hcb-rowh);
+    background: var(--hcb-rowh);
+  }
+}
+
+.hcb .hcb-who,
+.hcb .hcb-row > .hcb-vs,
+.hcb .hcb-when,
+.hcb .hcb-row > .hcb-tag {
+  background: var(--hcb-rowbg);
+  box-shadow: 0 0 0 2px var(--hcb-rowbg);
+  justify-self: start;
+}
+
+.hcb .hcb-row.hcb-on .hcb-hit {
+  box-shadow: inset 0 0 0 1.5px var(--hcb-acc);
+}
+
+.hcb .hcb-row.hcb-on,
+.hcb .hcb-row.hcb-on + .hcb-row {
+  z-index: 1;
+}
+
+.hcb .hcb-grip {
+  grid-area: g;
+  z-index: 2;
+  height: 46px;
+  border: 0;
+  background: none;
+  color: var(--hcb-ink3);
+  padding: 0;
+  cursor: grab !important;
+  touch-action: none;
+  display: grid;
+  place-items: center;
+  opacity: 0.6;
+}
+
+.hcb .hcb-row:hover .hcb-grip {
+  opacity: 1;
+}
+
+.hcb .hcb-n {
+  grid-area: n;
+  line-height: 46px;
+  text-align: center;
+  color: var(--hcb-ink2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.hcb .hcb-th {
+  grid-area: t;
+  width: 72px;
+  height: 46px;
+  border-radius: 3px;
+}
+
+.hcb .hcb-who {
+  grid-area: w;
+  display: grid;
+  max-width: 100%;
+}
+
+.hcb .hcb-who b {
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hcb .hcb-when {
+  justify-self: end !important;
+}
+
+.hcb .hcb-md {
+  color: var(--hcb-ink2);
+  font-size: 13.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hcb .hcb-row > .hcb-vs {
+  grid-area: v;
+  margin-top: 1px;
+}
+
+.hcb .hcb-vs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--hcb-ink2);
+  font-size: 13.5px;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.hcb .hcb-row > .hcb-vs > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hcb .hcb-when {
+  grid-area: e;
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+  color: var(--hcb-ink);
+  font-size: 14px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.hcb .hcb-row > .hcb-tag {
+  grid-area: x;
+  align-self: center;
+  justify-self: end;
+  line-height: 20px;
+}
+
+.hcb .hcb-row > .hcb-tag.hcb-skip {
+  background: var(--hcb-rowbg);
+  grid-area: v;
+  grid-column: v-start/x-end;
+  justify-self: start;
+  margin-top: 1px;
+  color: var(--hcb-warn);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--hcb-warn) 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.hcb .hcb-row > .hcb-tag.hcb-skip:hover {
+  text-decoration-color: var(--hcb-warn);
+}
+
+.hcb .hcb-row .hcb-hit:focus-visible {
+  outline-offset: -3px;
+}
+
+.hcb .hcb-row.hcb-skip :is(.hcb-th) {
+  filter: grayscale(0.85) brightness(0.6);
+}
+
+.hcb .hcb-row.hcb-skip :is(.hcb-who b, .hcb-md, .hcb-vs, .hcb-when, .hcb-n) {
+  color: var(--hcb-ink3);
+}
+
+.hcb .hcb-row.hcb-skip .hcb-vs .hcb-cock {
+  opacity: 0.55;
+}
+
+.hcb .hcb-span {
+  position: absolute !important;
+  left: 14px;
+  right: 14px;
+  bottom: 7px;
+  height: 3px;
+  background: linear-gradient(var(--hcb-line), var(--hcb-line)) center/100% 1px no-repeat;
+}
+
+.hcb .hcb-span i {
+  position: absolute;
+  inset-block: 0;
+  background: var(--hcb-bar);
+}
+
+.hcb .hcb-span u {
+  position: absolute;
+  top: -3px;
+  width: 3px;
+  height: 9px;
+  margin-left: -1px;
+  background: var(--hcb-acc);
+}
+
+.hcb .hcb-row.hcb-skip .hcb-span u {
+  background: var(--hcb-warn);
+}
+
+.hcb .hcb-acts {
+  grid-area: a;
+  z-index: 2;
+  display: flex;
+  gap: 5px;
+  padding: 9px 0 3px 8px;
+}
+
+.hcb .hcb-acts .hcb-btn {
+  background: var(--hcb-raise);
+  flex: none;
+}
+
+.hcb .hcb-rowm {
+  grid-area: m;
+  z-index: 2;
+  border-color: transparent;
+  background: none;
+  color: var(--hcb-ink2);
+  height: 44px;
+}
+
+.hcb .hcb-glow {
+  position: absolute !important;
+  inset: 0;
+  z-index: 3;
+  background: var(--hcb-acc);
+  animation: hcb-glow 1.5s ease-out both;
+  pointer-events: none;
+}
+
+@keyframes hcb-glow {
+  0% {
+    opacity: 0.34;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/*
+ * Each of the two lines has its own columns, so that long player ranges take no room from the name.
+ * The last column is as wide as the time and no wider, and the one before gets what the ranges need.
+ */
+.hcb .hcb-dense .hcb-row {
+  grid-template-columns: 18px 20px 48px minmax(0, 1fr) auto minmax(0, min-content);
+  grid-template-rows: 18px auto;
+  grid-template-areas: "g n t w w e" "g n t o p p" "a a a a a a";
+  padding-block: 7px 12px;
+}
+
+.hcb .hcb-dense :is(.hcb-who, .hcb-when) {
+  display: contents;
+}
+
+.hcb .hcb-dense :is(.hcb-who, .hcb-when) > * {
+  grid-area: p;
+  justify-self: end;
+  max-width: 100%;
+  background: var(--hcb-rowbg);
+  box-shadow: 0 0 0 2px var(--hcb-rowbg);
+}
+
+.hcb .hcb-dense .hcb-who > * {
+  grid-area: o;
+  justify-self: start;
+}
+
+.hcb .hcb-dense .hcb-who > :first-child {
+  grid-area: w;
+}
+
+.hcb .hcb-dense .hcb-when > :first-child {
+  grid-area: e;
+}
+
+.hcb .hcb-dense .hcb-th {
+  width: 48px;
+  height: 32px;
+}
+
+.hcb .hcb-dense :is(.hcb-grip, .hcb-n) {
+  height: 34px;
+  line-height: 34px;
+}
+
+.hcb .hcb-dense .hcb-who b {
+  font-size: 14.5px;
+}
+
+.hcb .hcb-dense .hcb-md {
+  margin-top: 0.125px;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.hcb .hcb-dense .hcb-when > * {
+  line-height: 1.25;
+}
+
+.hcb .hcb-dense .hcb-when > .hcb-vs {
+  margin-top: 2.5px;
+}
+
+.hcb .hcb-dense .hcb-span {
+  bottom: 4px;
+}
+
+.hcb .hcb-dense .hcb-row > .hcb-tag {
+  grid-area: p;
+  align-self: start;
+  margin: 0 22px 0 0;
+}
+
+.hcb .hcb-dense .hcb-row > .hcb-tag.hcb-skip {
+  grid-area: p;
+  justify-self: end;
+  margin: 0;
+  font-size: 13px;
+}
+
+.hcb .hcb-dense .hcb-row.hcb-skip .hcb-when .hcb-vs {
+  display: none;
+}
+
+.hcb .hcb-row.hcb-drag {
+  z-index: 4;
+  --hcb-rowbg: var(--hcb-hover);
+  background: var(--hcb-hover);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+  cursor: grabbing;
+}
+
+.hcb .hcb-moving .hcb-row:not(.hcb-drag) {
+  transition: transform 0.16s;
+}
+
+.hcb .hcb-moving .hcb-grip {
+  cursor: grabbing !important;
+}
+
+.hcb .hcb-moving {
+  user-select: none;
+}
+
+@container hcb-rot (max-width: 364px) {
+  .hcb .hcb-rows:not(.hcb-dense) .hcb-row {
+    grid-template-columns: 16px 18px 58px minmax(0, 1fr) auto;
+    grid-template-areas: "g n t w e" "g n t v v" "g n t x x" "a a a a a";
+    column-gap: 7px;
+  }
+  .hcb .hcb-rows:not(.hcb-dense) .hcb-th {
+    width: 58px;
+    height: 38px;
+  }
+  .hcb .hcb-rows:not(.hcb-dense) :is(.hcb-grip, .hcb-n) {
+    height: 38px;
+    line-height: 38px;
+  }
+  .hcb .hcb-rows:not(.hcb-dense) .hcb-who {
+    grid-column: w-start/e-end;
+    justify-self: stretch;
+  }
+  .hcb .hcb-rows:not(.hcb-dense) .hcb-who b {
+    white-space: normal;
+    font-size: 14.5px;
+    padding-inline-end: 50px;
+  }
+  .hcb .hcb-rows:not(.hcb-dense) .hcb-row.hcb-bad .hcb-md {
+    padding-inline-end: 48px;
+  }
+  .hcb .hcb-when {
+    z-index: 2;
+  }
+  .hcb .hcb-row > .hcb-vs {
+    margin-top: 0;
+  }
+  .hcb .hcb-row > .hcb-tag:not(.hcb-skip) {
+    justify-self: start;
+  }
+  .hcb .hcb-acts {
+    padding-inline-start: 4px;
+    gap: 4px;
+  }
+  @media (pointer: coarse) {
+    .hcb .hcb-acts .hcb-btn:first-child {
+      width: 40px;
+      padding: 0;
+    }
+    .hcb .hcb-acts .hcb-btn:first-child > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+}
+
+@container hcb (max-width: 659.49px) {
+  .hcb.hcb .hcb-rows:not(.hcb-dense) .hcb-row {
+    grid-template-columns: 26px 18px 72px minmax(0, 1fr) auto 40px;
+    grid-template-areas: "g n t w e m" "g n t v v m" "g n t x x m";
+    padding-inline-end: 4px;
+    column-gap: 7px;
+  }
+  .hcb.hcb .hcb-rows:not(.hcb-dense) :is(.hcb-th) {
+    width: 72px;
+    height: 46px;
+  }
+  .hcb.hcb .hcb-row > .hcb-tag:not(.hcb-skip) {
+    justify-self: start;
+  }
+  .hcb.hcb .hcb-dense .hcb-row {
+    grid-template-columns: 26px 20px 48px minmax(0, 1fr) auto minmax(0, min-content) 40px;
+    grid-template-areas: "g n t w w e m" "g n t o p p m";
+    padding-inline-end: 4px;
+  }
+  .hcb.hcb .hcb-rows {
+    padding-bottom: 20px;
+  }
+}
+
+@media (pointer: coarse) {
+  .hcb .hcb-grip {
+    width: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hcb .hcb-glow {
+    animation: none !important;
+    opacity: 0.16;
+  }
+}

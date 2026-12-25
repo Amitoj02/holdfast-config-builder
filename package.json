@@ -14,6 +14,7 @@
   "scripts": {
     "generate": "node scripts/generate-data.ts",
     "build": "npm run build --workspace holdfast-config-builder",
+    "check:package": "node scripts/check-package.ts",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present && tsc -p scripts",
     "lint": "oxlint",

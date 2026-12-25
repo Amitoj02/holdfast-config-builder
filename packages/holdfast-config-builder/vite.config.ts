@@ -44,6 +44,7 @@ export function fontFiles(): Plugin {
 const STANDALONE_NOTICE = `/*!
  * holdfast-config-builder, Copyright (c) 2026 The holdfast-config-builder authors, MIT License
  * React, Copyright (c) Meta Platforms, Inc. and affiliates, MIT License
+ * Modernizr 3.0.0pre (Custom Build), a few lines inside React, MIT License
  *
  * The text of the MIT License is in THIRD_PARTY_NOTICES.md, which comes with holdfast-config-builder.
  */`;
@@ -56,7 +57,7 @@ const STANDALONE_NOTICE = `/*!
 export default defineConfig(({ mode }) => {
   const isStandalone = mode === "standalone";
   const entry: Record<string, string> = isStandalone
-    ? { standalone: "src/index.ts" }
+    ? { standalone: "src/standalone.ts" }
     : { index: "src/index.ts", "core/index": "src/core/index.ts" };
   return {
     plugins: [react(), fontFiles()],

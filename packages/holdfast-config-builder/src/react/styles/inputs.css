@@ -1,0 +1,359 @@
+/* Choice, switch, number, text, search and tick box. */
+
+.hcb .hcb-pick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 10px 0 12px;
+  border: 1px solid var(--hcb-line2);
+  border-radius: var(--hcb-r);
+  background: var(--hcb-deep);
+  color: var(--hcb-ink);
+  text-align: start;
+  font-weight: 500;
+}
+
+.hcb .hcb-pick:hover {
+  border-color: var(--hcb-ink3);
+}
+
+.hcb .hcb-pick > .hcb-ic {
+  color: var(--hcb-ink3);
+}
+
+.hcb .hcb-pick.hcb-full {
+  width: 100%;
+  min-height: 40px;
+}
+
+.hcb .hcb-pick-t {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hcb .hcb-pick.hcb-mini {
+  min-height: 32px;
+  padding: 0 6px 0 9px;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.hcb .hcb-tog {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+}
+
+.hcb .hcb-tog-w {
+  color: var(--hcb-ink2);
+  font-size: 13.5px;
+}
+
+.hcb .hcb-tog-k {
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--hcb-deep);
+  border: 1px solid var(--hcb-line2);
+  position: relative;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+  flex: none;
+}
+
+.hcb .hcb-tog-k::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--hcb-ink3);
+  transition:
+    transform 0.15s,
+    background 0.15s;
+}
+
+.hcb .hcb-tog[aria-checked="true"] .hcb-tog-k {
+  background: var(--hcb-tog);
+  border-color: transparent;
+}
+
+.hcb .hcb-tog[aria-checked="true"] .hcb-tog-k::after {
+  transform: translateX(18px);
+  background: var(--hcb-tog-k);
+}
+
+.hcb .hcb-tog[aria-checked="true"] .hcb-tog-w {
+  color: var(--hcb-ink);
+}
+
+.hcb .hcb-num {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 9px;
+}
+
+.hcb .hcb-num-p,
+.hcb .hcb-num-u {
+  color: var(--hcb-ink2);
+  font-size: 14px;
+}
+
+.hcb .hcb-num-b {
+  display: inline-flex;
+  border: 1px solid var(--hcb-line2);
+  border-radius: var(--hcb-r);
+  background: var(--hcb-deep);
+  overflow: hidden;
+}
+
+.hcb .hcb-num-b:focus-within {
+  border-color: var(--hcb-acc);
+}
+
+.hcb .hcb-num-b button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--hcb-ink2);
+}
+
+.hcb .hcb-num-b button:hover:not([aria-disabled="true"]) {
+  background: var(--hcb-hover);
+  color: var(--hcb-ink);
+}
+
+.hcb .hcb-num-b button[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.hcb .hcb-num-b button:focus-visible {
+  outline-offset: -3px;
+}
+
+.hcb .hcb-num-b input {
+  min-width: 44px;
+  height: 34px;
+  border: 0;
+  border-inline: 1px solid var(--hcb-line);
+  background: transparent;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 0;
+}
+
+.hcb .hcb-num-b input:focus-visible {
+  outline: 0;
+  background: var(--hcb-acc-soft);
+}
+
+.hcb .hcb-num.hcb-bad .hcb-num-b {
+  border-color: var(--hcb-bad);
+}
+
+.hcb .hcb-num.hcb-bad input {
+  color: var(--hcb-bad);
+}
+
+.hcb .hcb-num-n {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: none;
+  padding: 6px 0;
+  color: var(--hcb-ink2);
+  font-size: 13.5px;
+}
+
+.hcb .hcb-num-n:hover {
+  color: var(--hcb-ink);
+}
+
+.hcb .hcb-box {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border: 1.5px solid var(--hcb-line2);
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+  background: var(--hcb-deep);
+}
+
+.hcb .hcb-box.hcb-on {
+  background: var(--hcb-acc);
+  border-color: var(--hcb-acc);
+  color: var(--hcb-acc-ink);
+}
+
+.hcb .hcb-txt {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--hcb-line2);
+  border-radius: var(--hcb-r);
+  background: var(--hcb-deep);
+}
+
+.hcb .hcb-txt:focus-visible {
+  outline: 0;
+  border-color: var(--hcb-acc);
+  box-shadow: 0 0 0 3px var(--hcb-acc-soft);
+}
+
+/* A password with the button that shows it. */
+.hcb .hcb-secret {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.hcb .hcb-secret > .hcb-txt {
+  flex: 1 1 160px;
+}
+
+.hcb .hcb-secret > .hcb-unk {
+  flex: 1;
+}
+
+.hcb .hcb-secret > .hcb-set-b {
+  flex: 1 0 100%;
+}
+
+.hcb .hcb-find {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 11px;
+  border: 1px solid var(--hcb-line2);
+  border-radius: var(--hcb-r);
+  background: var(--hcb-deep);
+  color: var(--hcb-ink3);
+}
+
+.hcb .hcb-find:focus-within {
+  border-color: var(--hcb-acc);
+}
+
+.hcb .hcb-find input {
+  flex: 1;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--hcb-ink);
+}
+
+.hcb .hcb-find input:focus-visible {
+  outline: 0;
+}
+
+.hcb .hcb-find input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* More room to press than the cross takes up. */
+.hcb .hcb-find button {
+  padding: 10px;
+  margin: -10px;
+  border: 0;
+  background: none;
+  color: var(--hcb-ink3);
+}
+
+.hcb .hcb-find button:hover {
+  color: var(--hcb-ink);
+}
+
+.hcb .hcb-tick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px;
+  border-radius: var(--hcb-r);
+  cursor: pointer;
+  position: relative;
+}
+
+.hcb .hcb-tick:hover {
+  background: var(--hcb-hover);
+}
+
+.hcb .hcb-tick input {
+  position: absolute;
+  opacity: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.hcb .hcb-tick:focus-within .hcb-box {
+  outline: 2px solid var(--hcb-acc);
+  outline-offset: 2px;
+}
+
+.hcb .hcb-tick-t {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 1;
+}
+
+.hcb .hcb-tick.hcb-pics .hcb-tick-t {
+  justify-content: flex-start;
+}
+
+.hcb .hcb-tick-t small {
+  color: var(--hcb-ink2);
+  display: block;
+}
+
+.hcb .hcb-tick .hcb-pic {
+  width: 48px;
+  height: 31px;
+  border-radius: 2px;
+}
+
+@container hcb (max-width: 659.49px) {
+  .hcb.hcb :is(input, .hcb-txt) {
+    font-size: 16px;
+  }
+  .hcb.hcb .hcb-pick:not(.hcb-mini, .hcb-coat-b) {
+    min-height: 46px;
+  }
+  .hcb.hcb .hcb-pick.hcb-mini {
+    min-height: 42px;
+  }
+  .hcb.hcb .hcb-num-b button {
+    width: 44px;
+    height: 44px;
+  }
+  .hcb.hcb .hcb-num-b input {
+    height: 44px;
+  }
+  .hcb.hcb .hcb-tog,
+  .hcb.hcb .hcb-num-n {
+    min-height: 44px;
+  }
+  .hcb.hcb .hcb-tick {
+    min-height: 46px;
+  }
+}

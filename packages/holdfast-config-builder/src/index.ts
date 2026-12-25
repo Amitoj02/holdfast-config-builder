@@ -8,6 +8,7 @@ export * from "./core";
 export { ConfigBuilder } from "./react/ConfigBuilder";
 export { mountConfigBuilder, type MountedConfigBuilder } from "./react/mount";
 export type {
+  Baseline,
   ConfigBuilderHandle,
   ConfigBuilderProps,
   EditorState,

@@ -1,0 +1,276 @@
+/* The text of the config next to the settings. */
+
+.hcb .hcb-drawer {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(440px, 92%);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  background: var(--hcb-deep);
+  border-inline-start: 1px solid var(--hcb-line2);
+  box-shadow: -16px 0 34px rgba(0, 0, 0, 0.32);
+  animation: hcb-side 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.hcb.hcb-push .hcb-drawer {
+  position: static;
+  width: clamp(348px, 29%, 420px);
+  flex: none;
+  box-shadow: none;
+}
+
+.hcb .hcb-drawer header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 10px 11px 18px;
+  border-bottom: 1px solid var(--hcb-line);
+}
+
+.hcb .hcb-drawer header div {
+  flex: 1;
+}
+
+.hcb .hcb-drawer h2 {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.hcb .hcb-drawer header p {
+  color: var(--hcb-ink2);
+  font-size: 13.5px;
+}
+
+/* Several rows, because a file that is out of sight at the side is easy to miss. */
+.hcb .hcb-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  flex: none;
+  max-height: 40%;
+  border-bottom: 1px solid var(--hcb-line);
+  padding-inline: 12px;
+  overflow-y: auto;
+}
+
+.hcb .hcb-tabs button {
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 9px 8px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--hcb-ink2);
+  white-space: nowrap;
+  font-size: 13.5px;
+}
+
+.hcb .hcb-tabs [aria-selected="true"] {
+  color: var(--hcb-ink);
+  border-color: var(--hcb-acc);
+}
+
+/* A file that differs from what the review compares with. */
+.hcb .hcb-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-start: 7px;
+  border-radius: 50%;
+  background: var(--hcb-acc);
+}
+
+.hcb .hcb-lines {
+  flex: 1;
+  overflow: auto;
+  padding-block: 10px 30px;
+  font: 13px/1.65 var(--hcb-mono);
+  scrollbar-width: thin;
+  scrollbar-color: var(--hcb-line2) transparent;
+}
+
+.hcb .hcb-lines:focus-visible {
+  outline-offset: -2px;
+}
+
+/* As wide as the longest line, also while that one is out of sight and not drawn. */
+.hcb .hcb-src {
+  display: grid;
+  width: max(100%, calc(var(--hcb-columns) * 1ch + 90px));
+  min-width: max-content;
+}
+
+/* Only the parts in sight are drawn. The others can still be searched and read aloud. */
+.hcb .hcb-long .hcb-src-p {
+  content-visibility: auto;
+  contain-intrinsic-block-size: calc(var(--hcb-count) * 21.5px);
+}
+
+.hcb .hcb-ln {
+  display: flex;
+  width: 100%;
+  min-height: 21.5px;
+  padding: 0 14px 0 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  color: var(--hcb-ink2);
+}
+
+.hcb .hcb-ln i {
+  flex: none;
+  width: max(42px, calc(var(--hcb-digits) * 1ch + 18px));
+  padding-inline-end: 11px;
+  text-align: end;
+  font-style: normal;
+  color: #7f8e95;
+  user-select: none;
+}
+
+.hcb .hcb-ln span {
+  white-space: pre;
+}
+
+.hcb button.hcb-ln:hover {
+  background: var(--hcb-hover);
+  color: var(--hcb-ink);
+}
+
+.hcb button.hcb-ln:focus-visible {
+  outline-offset: -2px;
+}
+
+.hcb .hcb-ln .hcb-v {
+  color: var(--hcb-code-v);
+}
+
+.hcb .hcb-ln.hcb-com {
+  color: #8d9a9f;
+  font-style: normal;
+}
+
+.hcb .hcb-ln.hcb-mrk {
+  color: var(--hcb-ink);
+  font-weight: 500;
+}
+
+.hcb .hcb-ln.hcb-in {
+  background: var(--hcb-acc-soft);
+  box-shadow: inset 2px 0 var(--hcb-acc);
+}
+
+.hcb .hcb-ln.hcb-in i {
+  color: var(--hcb-ink2);
+}
+
+.hcb .hcb-ln.hcb-chg {
+  animation: hcb-chg 1.3s ease-out;
+}
+
+.hcb .hcb-ln.hcb-lit {
+  background: color-mix(in srgb, var(--hcb-acc) 30%, transparent);
+}
+
+@keyframes hcb-chg {
+  0%,
+  30% {
+    background: color-mix(in srgb, var(--hcb-acc) 42%, transparent);
+  }
+}
+
+.hcb .hcb-ln.hcb-unk {
+  color: var(--hcb-warn);
+}
+
+.hcb .hcb-ln em {
+  font: 13px var(--hcb-body);
+  color: var(--hcb-ink3);
+  margin-inline-start: 1px;
+  white-space: nowrap;
+}
+
+.hcb .hcb-ln em .hcb-ic {
+  display: inline;
+  vertical-align: -1px;
+  margin-inline-end: 4px;
+}
+
+/* Nothing else can be used until the text is done, so nothing else looks as if it could. */
+.hcb .hcb-typing [inert] {
+  opacity: 0.42;
+}
+
+/* The file as a text box, with the numbers of its lines next to it. */
+.hcb .hcb-type {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  font: 13px/21.5px var(--hcb-mono);
+}
+
+.hcb .hcb-type pre {
+  flex: none;
+  min-width: max(37px, calc(var(--hcb-digits) * 1ch + 13px));
+  margin: 0;
+  overflow: hidden;
+  /* More room at the end than the text has, where a scrollbar may take some away. */
+  padding: 10px 6px 60px 0;
+  text-align: end;
+  color: #7f8e95;
+  font: inherit;
+  user-select: none;
+}
+
+.hcb .hcb-type textarea {
+  flex: 1;
+  padding: 10px 14px 30px 5px;
+  border: 0;
+  background: none;
+  color: var(--hcb-ink);
+  white-space: pre;
+  resize: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hcb-line2) transparent;
+}
+
+.hcb .hcb-type textarea:focus-visible {
+  outline-offset: -2px;
+}
+
+.hcb .hcb-drawer footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 18px calc(10px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--hcb-line);
+}
+
+.hcb .hcb-drawer footer p {
+  flex: 1 1 100%;
+}
+
+@container hcb (max-width: 659.49px) {
+  .hcb.hcb .hcb-drawer {
+    width: 100%;
+  }
+  .hcb.hcb .hcb-long .hcb-src-p {
+    contain-intrinsic-block-size: calc(var(--hcb-count) * 30px);
+  }
+  /* A phone zooms into a text box with smaller letters. */
+  .hcb.hcb .hcb-type {
+    font-size: 16px;
+    line-height: 30px;
+  }
+  .hcb.hcb .hcb-ln {
+    min-height: 30px;
+    align-items: center;
+  }
+  .hcb.hcb .hcb-ln i {
+    width: max(38px, calc(var(--hcb-digits) * 1ch + 14px));
+    padding-inline-end: 9px;
+  }
+}
