@@ -303,6 +303,12 @@ describe("a copy without passwords", () => {
     expect(without(text)).toBe(text);
   });
 
+  it("doesn't trust what somebody typed between the brackets of a placeholder", () => {
+    expect(without("server_password <not a real password>\n#server_password <PASSWORD>")).toBe(
+      "#server_password <SERVER_PASSWORD>\n#server_password <SERVER_PASSWORD>",
+    );
+  });
+
   it("keeps the encoding of a file", () => {
     const files = filesOf("server_password abc");
     const old = { ...files, files: [{ ...files.files[0]!, encoding: "latin-1" as const }] };

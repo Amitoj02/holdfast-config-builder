@@ -269,13 +269,24 @@ describe("hidden secrets in a text that is put back", () => {
 
   it("can't leave the line that they are in without being the whole value of a setting", () => {
     expect(whyNot(main, (text) => text.replace("# Say", "server_name"))).toBe(
-      "Line 5: (hidden-4) can only stay in the line that it was in. Type the value instead.",
+      "Line 5: (hidden-4) can only stay in the line that it was in, switched off. Type the value instead.",
     );
     expect(
       whyNot(`rc broadcast Say ${PASSWORD}\nserver_password ${PASSWORD}\n`, (text) =>
         text.replace("rc broadcast", "rc set"),
       ),
     ).toMatch(/^Line 1: \(hidden-1\) can only stay/);
+  });
+
+  it("can't be read by the players when their line is switched on", () => {
+    const off = `#server_name ${PASSWORD}\n// rc broadcast Say ${PASSWORD}\n${main}`;
+    const why = "can only stay in the line that it was in, switched off. Type the value instead.";
+
+    expect(whyNot(off, (text) => text.replace("#server", "server"))).toBe(
+      `Line 1: (hidden-1) ${why}`,
+    );
+    expect(whyNot(off, (text) => text.replace("// rc", "rc"))).toBe(`Line 2: (hidden-2) ${why}`);
+    expect(edited(`server_name ${off.slice(13)}`, (text) => `#${text}`)).toBe(off);
   });
 
   it("can't stand a second time in a console command, where all before it counts", () => {

@@ -20,6 +20,8 @@ interface Spot {
   readonly isSetting: boolean;
   /** The setting whose whole value it is, or how the line starts that it stands in. */
   readonly name: string;
+  /** The line does something, so what stands in it may reach the players. */
+  readonly isOn: boolean;
 }
 
 /** One place of a typed or shown line where `(hidden-1)` stands. */
@@ -113,14 +115,17 @@ function standInsOf(line: string): readonly StandIn[] {
 }
 
 function spotOf(line: string, { text, at }: StandIn): Spot {
+  const isOn = !/^\s*(?:#|\/\/)/.test(line);
   const secret = secretIn(line);
-  if (secret?.setting && secret.value === text) return { isSetting: true, name: secret.setting };
+  if (secret?.setting && secret.value === text) {
+    return { isSetting: true, name: secret.setting, isOn };
+  }
   const withoutLead = (part: string) => part.replace(/^[\s#/]+/, "");
   // In the address of a webhook, the secrets come behind the first slash.
   const [word = ""] = withoutLead(line).split(/[\s/]/, 1);
   // Every console command starts with `rc`, so for those all that stands before the secret counts.
   const name = word.toLowerCase() === "rc" ? withoutLead(line.slice(0, at)) : word;
-  return { isSetting: false, name: name.toLowerCase() };
+  return { isSetting: false, name: name.toLowerCase(), isOn };
 }
 
 /** Why the secrets of a typed line can't stand there. Never says what they are. */
@@ -130,11 +135,12 @@ function whyWrong(line: string, { secrets, taken }: Shown): string | null {
     if (taken.has(number)) continue;
     const spot = secrets.get(number)?.spot;
     if (spot === undefined) return `This file has no (hidden-${number}). Type the value instead.`;
-    const { isSetting, name } = spotOf(line, standIn);
-    if (isSetting === spot.isSetting && name === spot.name) continue;
+    const { isSetting, name, isOn } = spotOf(line, standIn);
+    const isPublished = isOn && !spot.isOn && !isSetting;
+    if (isSetting === spot.isSetting && name === spot.name && !isPublished) continue;
     const place = spot.isSetting
       ? `can only stand behind ${spot.name}, with nothing after it`
-      : "can only stay in the line that it was in";
+      : `can only stay in the line that it was in${spot.isOn ? "" : ", switched off"}`;
     return `(hidden-${number}) ${place}. Type the value instead.`;
   }
   return null;

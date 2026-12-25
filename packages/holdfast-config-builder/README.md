@@ -18,10 +18,10 @@ npm install
 npm pack --workspace holdfast-config-builder
 ```
 
-This makes the file `holdfast-config-builder-0.1.0.tgz`. Install it in your project:
+This makes the file `holdfast-config-builder-0.1.1.tgz`. Install it in your project:
 
 ```sh
-npm install path/to/holdfast-config-builder-0.1.0.tgz
+npm install path/to/holdfast-config-builder-0.1.1.tgz
 ```
 
 | Import                               | What is in it                                                          | Needs React |
@@ -341,12 +341,15 @@ The package has no pictures. Without `mapImage`, or when it gives nothing for a 
 shows a plain panel with a small drawing. It loads a picture only when it comes into view.
 
 ```tsx
-<ConfigBuilder mapImage={(map, size) => `/maps/${size === "small" ? "sm" : "lg"}/${map}.jpg`} />
+<ConfigBuilder
+  mapImage={(map, size) => `/maps/${size === "small" ? "sm" : "lg"}/${encodeURIComponent(map)}.jpg`}
+/>
 ```
 
 `map` is the name from the file, such as `SpanishFarm`, and can be any text for a map that somebody
-made. A picture that can't be loaded is replaced by the plain panel, but give nothing for a map that
-you have no picture of. That saves the request.
+made. Encode it, or a file could make your page ask for any address of your site. A picture that
+can't be loaded is replaced by the plain panel, but give nothing for a map that you have no picture
+of. That saves the request.
 
 The website has 160 pictures of 80 maps in the folder
 [`apps/web/public/maps`](https://github.com/Amitoj02/holdfast-config-builder/tree/main/apps/web/public/maps),

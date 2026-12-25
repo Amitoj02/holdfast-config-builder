@@ -117,10 +117,11 @@ function withLines(files: ConfigFiles, change: (text: string) => string): Config
 function withoutSecret(text: string, files: ConfigFiles, oldSecrets?: ReadonlySet<string>): string {
   const parts = hiddenPartsOf(text, files, oldSecrets);
   const secret = secretIn(text);
-  if (parts.length === 0 || secret === null || !secret.isSetting) {
-    return replaceParts(text, parts, () => "(hidden)");
-  }
-  const { nameAt, valueAt, isOn } = secret;
+  if (secret === null || !secret.isSetting) return replaceParts(text, parts, () => "(hidden)");
+  const { nameAt, valueAt, value, isOn } = secret;
   const placeholder = PLACEHOLDERS[secret.setting as SecretSetting];
+  // Somebody may have typed the password between the `<` and the `>` of a placeholder.
+  const isOdd = /^<.*>$/.test(value) && value !== placeholder;
+  if (parts.length === 0 && !isOdd) return text;
   return `${text.slice(0, nameAt)}${isOn ? "#" : ""}${text.slice(nameAt, valueAt)}${placeholder}`;
 }
