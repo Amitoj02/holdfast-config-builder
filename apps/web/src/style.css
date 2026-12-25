@@ -1,0 +1,260 @@
+:root {
+  --bg: #161b1f;
+  --panel: #1b2125;
+  --raise: #242b30;
+  --hover: #2c353b;
+  --line: #2d363c;
+  --line-strong: #414d55;
+  --ink: #e9eeed;
+  --ink-soft: #b6c0c3;
+  --ink-faint: #94a0a5;
+  --accent: #93cdbd;
+
+  color: var(--ink);
+  color-scheme: dark;
+  background: var(--bg);
+  font:
+    400 0.90625rem/1.45 "Archivo Variable",
+    system-ui,
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* On a phone, pulling the page down would load it again, and typed passwords would be gone. */
+:root,
+body {
+  overscroll-behavior: contain;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+.editor {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* What belongs to the page and not to the builder. */
+:is(.notice, .about, .failure) :is(h1, h2, p) {
+  margin: 0;
+}
+
+:is(.notice, .about, .failure) button {
+  min-height: 36px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  padding: 6px 12px;
+  color: var(--ink);
+  background: var(--raise);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+:is(.notice, .about, .failure) button:hover {
+  background: var(--hover);
+}
+
+.about a {
+  padding: 8px 0;
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 16px;
+  background: color-mix(in srgb, var(--accent) 13%, var(--bg));
+}
+
+.notice p {
+  flex: 1 1 260px;
+}
+
+.notice-actions,
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  margin-right: 8px;
+  border-right: 1px solid var(--line);
+  padding-right: 16px;
+}
+
+.brand button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  border: 0;
+  border-radius: 4px;
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  font-stretch: 88%;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.brand circle {
+  fill: var(--ink-faint);
+}
+
+.brand circle:last-child {
+  fill: var(--accent);
+}
+
+/* Next to the list and a round there is only room for the mark. Screen readers still read the name. */
+@container hcb (max-width: 1079.49px) {
+  .brand {
+    margin: 0;
+    border: 0;
+    padding-right: 4px;
+  }
+
+  .brand span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* A phone needs the bar for the name of the config. The review has the same button. */
+@container hcb (max-width: 659.49px) {
+  .brand {
+    display: none;
+  }
+}
+
+.about-link {
+  border: 0;
+  padding: 8px 0;
+  color: var(--ink-soft);
+  background: none;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.about {
+  width: min(440px, 100% - 32px);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 22px;
+  color: var(--ink);
+  background: var(--panel);
+}
+
+.about[open] {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+
+.about::backdrop {
+  background: rgb(6 9 11 / 0.6);
+}
+
+.about h2,
+.failure h1 {
+  font-size: 1.1875rem;
+  font-stretch: 88%;
+  line-height: 1.15;
+}
+
+.about p {
+  color: var(--ink-soft);
+}
+
+.about-actions {
+  margin-top: 10px;
+}
+
+.about footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.about footer button {
+  margin-left: auto;
+}
+
+.failure,
+.no-script,
+.starting {
+  max-width: 56ch;
+  margin: 0 auto;
+  padding: 25vh 20px 20px;
+}
+
+.failure {
+  display: grid;
+  gap: 12px;
+}
+
+/* Mostly the builder is faster than this. The advice waits longer, for a slow connection. */
+.starting p {
+  margin: 0 0 12px;
+  animation: appear 0.01s 0.7s both;
+}
+
+.starting p + p {
+  animation-delay: 8s;
+}
+
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}
+
+@media (scripting: none) {
+  .starting {
+    display: none;
+  }
+}

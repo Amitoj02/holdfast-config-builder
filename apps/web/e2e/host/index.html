@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The website of a club</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../package/style.css" />
+    <link rel="stylesheet" href="page.css" />
+    <link rel="stylesheet" href="elements.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Club night</h1>
+      <fieldset>
+        <legend>Show the builder in</legend>
+        <label><input type="radio" name="home" value="standalone" checked />Standalone</label>
+        <label><input type="radio" name="home" value="dashboard" />Dashboard</label>
+      </fieldset>
+      <label><input type="checkbox" id="refuse" />Refuse to save</label>
+      <button type="button" id="save" hidden>Save draft</button>
+    </header>
+    <main id="editor"></main>
+    <script type="module" src="host.js"></script>
+  </body>
+</html>

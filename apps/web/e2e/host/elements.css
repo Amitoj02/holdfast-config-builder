@@ -1,0 +1,64 @@
+/* What websites often say about every element, before the editor comes into the page. */
+body {
+  background: white;
+  color: maroon;
+  font:
+    18px/1.9 Georgia,
+    serif;
+}
+h1,
+h2,
+h3 {
+  margin: 0 0 8px;
+  color: navy;
+  font: 700 26px/1.2 Georgia;
+  letter-spacing: 1px;
+}
+p,
+ul,
+ol {
+  margin: 0 0 16px;
+}
+ul,
+ol {
+  padding-left: 32px;
+  list-style: disc;
+}
+small {
+  font-size: 80%;
+}
+b {
+  font-weight: 900;
+}
+code {
+  color: crimson;
+  font-size: 87.5%;
+}
+img,
+svg {
+  vertical-align: middle;
+}
+label {
+  display: inline-block;
+  margin-bottom: 8px;
+}
+button,
+input {
+  padding: 12px 20px;
+  border: 2px solid navy;
+  border-radius: 20px;
+  background: lavender;
+  color: navy;
+  font: 600 17px/1.5 Georgia;
+  text-transform: uppercase;
+}
+.row {
+  display: flex;
+  margin: 0 -12px;
+}
+.btn,
+.panel,
+.empty {
+  padding: 24px;
+  background: gold;
+}
