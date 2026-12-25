@@ -1,0 +1,35 @@
+server_name First name
+server_name Second name
+server_region europe
+map_voting_duration 15
+map_voting_duration 15
+
+!map_rotation start
+map_name Linburg
+map_name Canyon
+game_mode ArmyBattlefield
+round_time_minutes 20
+round_time_minutes 20
+wave_spawn_time_seconds 10
+wave_spawn_time_seconds 15
+wave_spawn_time_seconds 20
+faction_attacking French
+faction_defending British
+faction_attacking Prussian
+spawn_override A Guard 10
+spawn_override A Guard 10
+spawn_override A Guard 5
+population_low_playable true
+population_low_playable false
+population_high_playable true
+!map_rotation end
+
+!map_rotation start
+map_name Caribbean
+game_mode NavalBattlefield
+round_time_minutes 25
+ships_preset 37
+ships_spawn Gunboat 2 British 0
+ships_spawn Gunboat 2 British 0
+ships_spawn Gunboat 1 French 4
+!map_rotation end

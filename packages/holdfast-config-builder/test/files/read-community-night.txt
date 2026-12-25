@@ -1,0 +1,37 @@
+# Community Night
+server_name Community Night #1 // EU
+server_region europe
+#server_password <SERVER_PASSWORD>
+network_broadcast_mode standard
+server_port 20100
+map_voting_enabled false
+
+# Warm-up while people join
+
+!map_rotation start
+map_name Sharpton
+game_mode ArmyBattlefield
+round_time_minutes 15
+import shared/event-rules.txt
+faction_attacking french
+faction_defending British
+# Spawn A: attackers
+spawn_override A Guard 10
+spawn_override A ArmyLineInfantry 40
+# Spawn B: defenders
+spawn_override B Rifleman 20
+objects_override spawnsection 151.66 5.34 38.89 0 0 0 11 Team_1 BaseSpawn Attacking 2 3
+!map_rotation end
+
+# Second round at sea
+# The fleets are the same size
+!map_rotation start
+map_name Caribbean
+game_mode NavalBattlefield
+round_time_minutes 25 # event
+friendly_fire true
+friendly_fire false
+ships_preset 37
+ships_spawn Frigate50gun 2 British 0
+ships_spawn Frigate50gun 2 French 4
+!map_rotation end

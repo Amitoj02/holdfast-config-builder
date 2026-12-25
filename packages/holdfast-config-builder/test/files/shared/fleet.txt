@@ -1,0 +1,2 @@
+# The ships come from the rounds
+ships_preset 37

@@ -1,0 +1,25 @@
+server_name In the wrong place
+friendly_fire true
+round_time_minutes 40
+
+!map_rotation start
+map_name Linburg
+game_mode ArmyBattlefield
+round_time_minutes 20
+server_region usa
+maximum_players 150
+map_voting_enabled true
+!map_rotation end
+
+server_region europe
+map_voting_enabled false
+wave_spawn_time_seconds 15
+import shared/server.txt
+
+!map_rotation start
+map_name Canyon
+game_mode ArmyConquest
+round_time_minutes 20
+!map_rotation end
+server_welcome_message Behind everything
+#server_password <SERVER_PASSWORD>

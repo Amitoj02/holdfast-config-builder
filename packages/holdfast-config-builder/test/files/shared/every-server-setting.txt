@@ -1,0 +1,23 @@
+# The same for every config
+server_name Everything is shared
+server_region europe
+server_admin_password not-a-real-password-1
+server_password not-a-real-password-2
+server_welcome_message Welcome
+discord_webhook_warning_id 100000000000000001
+discord_webhook_warning_token not-a-real-warning-token
+discord_webhook_banmute_id 100000000000000002
+discord_webhook_banmute_token not-a-real-banmute-token
+network_broadcast_mode Standard
+frontlines_mode false
+population_low_min_players 30
+population_medium_min_players 50
+population_high_min_players 100
+artillery_fieldgun_respawn_timer 120
+artillery_rocketlauncher_respawn_timer 120
+map_rotation_start_randomise false
+map_voting_enabled false
+map_voting_duration 15
+map_voting_max_choices 3
+map_voting_history_count 3
+map_voting_allow_same_map false

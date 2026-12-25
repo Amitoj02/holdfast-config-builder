@@ -1,0 +1,4 @@
+ships_preset 37
+ships_spawn Frigate50gun 2 British 0
+ships_spawn Frigate50gun 2 French 4
+population_verylow_playable true

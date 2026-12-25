@@ -1,0 +1,2 @@
+friendly_fire true
+import shared/fleet.txt

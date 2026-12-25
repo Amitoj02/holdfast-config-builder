@@ -1,0 +1,39 @@
+|Server & Steam Ports|
+{| class="wikitable"
+server_name Copied from a page
+== Voting ==
+map_voting_enabled false
+server_rules_message Be nice to each other
+some_new_setting 12
+<nowiki>server_region europe</nowiki>
+1. Pick a map
+
+!map_rotation start
+map_name Highlands
+game_mode ArmyBattlefield
+round_time_minutes 20
+dynamic_capture_point_radius 12
+12 objects_override CannonBarrel 10.5 2.25 3 0 90 0
+40.5 1 7 0 0 0
+faction_attacking British
+faction_defending French
+{{Note|Only on Fridays}}
+start_bayonet_attached true
+start_bayonet_attached false
+!map_rotation pause
+!do_something now
+import
+wave_spawn_time_seconds
+!map_rotation end
+''Behind the first round''
+|-
+!map_rotation start
+map_name Glacier
+game_mode ArmySiege
+round_time_minutes 30
+friendly_fire yes
+round_time_seconds 90
+maximum_players 150.5
+damage_split 50%
+!map_rotation end
+|}

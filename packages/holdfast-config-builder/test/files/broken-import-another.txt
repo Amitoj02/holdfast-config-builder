@@ -1,0 +1,12 @@
+server_name Broken
+!map_rotation start
+map_name SpanishFarm
+game_mode ArmyBattlefield
+round_time_minutes 20
+import shared/imports-another.txt
+!map_rotation end
+!map_rotation start
+map_name Linburg
+game_mode ArmyBattlefield
+round_time_minutes 25
+!map_rotation end

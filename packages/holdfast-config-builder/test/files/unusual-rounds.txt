@@ -1,0 +1,40 @@
+# server_password is changed every Friday, ask Tom
+server_name Unusual rounds
+map_voting_enabled false
+
+# Not on the official list of the map
+!map_rotation start
+map_name SpanishFarm
+game_mode Invasion
+faction_attacking French
+faction_defending British
+spawn_override A Sapper 14
+# Spawn A: attackers
+spawn_override B Guard 39
+spawn_override A Rifleman 42
+!map_rotation end
+
+#!map_rotation start
+#map_name Linburg
+#!map_rotation end
+!map_rotation start
+map_name MartelloTower
+game_mode NavalBattlefield
+faction_attacking British
+faction_defending Central
+ships_preset 37
+ships_spawn Gunboat 1 British 0
+!map_rotation end
+!map_rotation start
+map_name MartelloTower
+game_mode ArmyBattlefield
+# the attackers at C
+spawn_override C Guard 10
+spawn_override C MyClass 5
+!map_rotation end
+
+
+!map_rotation start
+map_name Linburg
+round_time_minutes 20
+!map_rotation end

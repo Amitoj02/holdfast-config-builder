@@ -1,0 +1,4 @@
+map_name Sharpton
+game_mode ArmyConquest
+faction_attacking British
+faction_defending French

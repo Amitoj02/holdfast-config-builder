@@ -1,0 +1,36 @@
+#server_password <SERVER_PASSWORD>
+# server_admin_password <ADMIN_PASSWORD>
+//discord_webhook_warning_id <WEBHOOK_ID>
+//  discord_webhook_warning_token <WEBHOOK_TOKEN>
+## discord_webhook_banmute_id <WEBHOOK_ID>
+#discord_webhook_banmute_token <WEBHOOK_TOKEN> # ask the officers
+server_name Switched off
+#server_region usa
+# server_region europe
+//server_region japan
+#map_voting_enabled true
+
+#!map_rotation start
+#map_name Linburg
+#!map_rotation end
+
+!map_rotation start
+map_name SpanishFarm
+game_mode ArmyBattlefield
+round_time_minutes 20
+#round_time_minutes 25
+# round_time_minutes 30
+//round_time_minutes 35
+#import shared/rules.txt
+#faction_attacking Prussian
+#friendly_fire true
+# spawn_override A Rifleman 4
+#population_low_playable true
+#rc broadcast Round one
+!map_rotation end
+
+!map_rotation start
+map_name Canyon
+game_mode ArmyBattlefield
+round_time_minutes 20
+!map_rotation end

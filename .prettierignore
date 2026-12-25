@@ -1,0 +1,8 @@
+dist
+node_modules
+package-lock.json
+packages/holdfast-config-builder/src/core/data/generated
+packages/holdfast-config-builder/test/files
+apps/web/public
+test-results
+playwright-report

@@ -1,0 +1,68 @@
+# ----------------------------
+# The weekly event
+# ----------------------------
+
+server_name Weekly event
+# Where it is
+server_region europe
+
+# === Warm-up ===
+
+# Everybody can join here
+!map_rotation start
+# The map
+map_name Sharpton
+game_mode ArmyBattlefield
+# Keep it short
+
+round_time_minutes 15
+faction_attacking French
+# They defend
+faction_defending British
+# Officers first
+spawn_override A ArmyInfantryOfficer 1
+# Spawn A
+spawn_override A ArmyLineInfantry 40
+# Our own words about B
+spawn_override B Guard 10
+# At the end of the round
+!map_rotation end
+# Right behind the first round
+
+# === The event ===
+# Round 2: Linburg, Prussia attacks
+!map_rotation start
+map_name Linburg
+game_mode ArmyAssault
+round_time_minutes 40
+faction_attacking Prussian
+faction_defending Austrian
+!map_rotation end
+
+
+
+# Round 3: Linburg, Austria attacks
+!map_rotation start
+map_name Linburg
+game_mode ArmyAssault
+round_time_minutes 40
+faction_attacking Austrian
+faction_defending Prussian
+!map_rotation end
+# Round 4: Fort Salettes, France attacks
+!map_rotation start
+map_name FortSalettes
+game_mode ArmySiege
+round_time_minutes 30
+faction_attacking French
+faction_defending British
+!map_rotation end
+!map_rotation start
+map_name Canyon
+game_mode ArmyDeathmatch
+round_time_minutes 10
+!map_rotation end
+
+# === Afterwards ===
+
+# See you next week

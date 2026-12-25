@@ -1,0 +1,29 @@
+server_name Tonight #1 // the big one
+server_region europe # or usa
+server_welcome_message Say hello # and mean it
+map_voting_enabled true // new
+map_voting_duration 15
+map_voting_gameplay_modes ArmyBattlefield # all of them
+
+!map_rotation start
+map_name Champsdambre # the long one
+game_mode ArmyBattlefield
+round_time_minutes 25 # event
+faction_attacking French // ours
+faction_defending British
+friendly_fire true #
+wave_spawn_time_seconds 10 //
+map_name_override Field #2
+spawn_override A ArmyLineInfantry 40 # shooters
+spawn_override B Guard 10
+population_low_playable true # small
+population_high_playable true
+rc broadcast Go # go // go
+!map_rotation end
+
+!map_rotation start
+map_name Champsdambre
+game_mode ArmyBattlefield # not siege
+round_time_minutes 20
+friendly_fire false
+!map_rotation end

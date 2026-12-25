@@ -1,0 +1,6 @@
+# For every event
+server_region europe
+network_broadcast_mode Standard
+server_admin_password not-a-real-password-1
+population_low_min_players 20
+population_medium_min_players 60

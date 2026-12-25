@@ -1,0 +1,29 @@
+server_name Something is missing
+import shared/lost-server.txt
+
+!map_rotation start
+map_name SpanishFarm
+game_mode ArmyBattlefield
+round_time_minutes 20
+faction_attacking French
+population_high_playable true
+import shared/lost-rules.txt
+!map_rotation end
+
+!map_rotation start
+map_name Linburg
+game_mode ArmyBattlefield
+round_time_minutes 20
+import shared/rules.txt
+import ./shared/Lost-Rules.txt
+spawn_override A Rifleman 4
+sappers_attacking_starting_materials 80
+melee_weapons_only true
+map_name_override The farm
+!map_rotation end
+
+!map_rotation start
+map_name Canyon
+game_mode ArmyBattlefield
+round_time_minutes 20
+!map_rotation end

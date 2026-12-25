@@ -1,0 +1,18 @@
+import shared/every-server-setting.txt
+
+!map_rotation start
+map_name SpanishFarm
+game_mode ArmyConquest
+import shared/every-rule.txt
+!map_rotation end
+
+!map_rotation start
+import shared/every-name.txt
+import shared/every-rule.txt
+objects_override CannonBarrel 1.5 2.25 3 0 90 0
+!map_rotation end
+
+!map_rotation start
+import shared/every-name.txt
+import shared/every-ship.txt
+!map_rotation end

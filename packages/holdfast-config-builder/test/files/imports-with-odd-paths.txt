@@ -1,0 +1,17 @@
+import ./shared/server.txt
+IMPORT shared\voting.txt
+
+!map_rotation start
+map_name SpanishFarm
+game_mode ArmyBattlefield
+round_time_minutes 20
+  import   Shared/Rules.TXT  
+!map_rotation end
+
+!map_rotation start
+map_name Linburg
+game_mode ArmyBattlefield
+round_time_minutes 20
+import .\shared\rules.txt # ours
+import shared//limits.txt
+!map_rotation end

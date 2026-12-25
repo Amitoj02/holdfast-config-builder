@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# Configs whose exact bytes are what a test is about. Git must not touch their line endings.
+packages/holdfast-config-builder/test/files/** -text
+*.woff2 binary
+*.png binary
+*.jpg binary

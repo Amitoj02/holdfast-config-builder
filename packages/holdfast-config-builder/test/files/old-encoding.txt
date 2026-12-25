@@ -1,0 +1,21 @@
+# Soirée du régiment – vendredi
+server_name Soirée du régiment – vendredi
+server_welcome_message Grüße an alle
+server_region europe
+
+# Le vieux château
+!map_rotation start
+map_name FortPierre
+map_name_override Le vieux château
+game_mode ArmySiege
+round_time_minutes 30
+faction_attacking French
+faction_defending British
+mod_variable_local Mod:nom:Été
+!map_rotation end
+
+!map_rotation start
+map_name Antiquity
+game_mode ArmyBattlefield
+round_time_minutes 20
+!map_rotation end

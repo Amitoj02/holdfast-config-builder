@@ -1,0 +1,25 @@
+server_name One range for all
+
+!map_rotation start
+import shared/one-range.txt
+map_name SpanishFarm
+game_mode ArmyBattlefield
+population_verylow_playable false
+population_medium_playable false
+population_high_playable false
+!map_rotation end
+
+!map_rotation start
+map_name Sharpton
+game_mode ArmyBattlefield
+population_verylow_playable true
+population_medium_playable true
+population_high_playable true
+import shared/one-range.txt
+!map_rotation end
+
+!map_rotation start
+import shared/one-range.txt
+map_name FortSalettes
+game_mode ArmySiege
+!map_rotation end

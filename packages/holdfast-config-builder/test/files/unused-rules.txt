@@ -1,0 +1,39 @@
+server_name Rules that don't fit
+
+!map_rotation start
+map_name Caribbean
+game_mode NavalBattlefield
+faction_attacking British
+faction_defending French
+wave_spawn_time_seconds 15
+wave_spawn_vehicle_time_seconds 30
+ships_preset 37
+sappers_attacking_starting_materials 70
+sappers_defending_starting_materials 70
+!map_rotation end
+
+!map_rotation start
+map_name SpanishFarm
+game_mode ArmyBattlefield
+faction_attacking British
+faction_defending French
+conquest_max_tickets 5000
+conquest_tick_reward 3
+amount_of_rounds 3
+round_time_minutes 20
+!map_rotation end
+
+!map_rotation start
+map_name CastleArena
+game_mode MeleeArena
+reinforcements_per_faction 300
+amount_of_rounds 5
+round_spawn_close_timer_seconds 30
+wave_spawn_vehicle_time_seconds 25
+ships_preset 12
+!map_rotation end
+
+!map_rotation start
+import shared/names.txt
+import shared/unused-rules.txt
+!map_rotation end

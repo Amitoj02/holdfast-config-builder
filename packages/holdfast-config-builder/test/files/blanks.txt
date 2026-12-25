@@ -1,0 +1,47 @@
+   
+ server_name  The  Double   Blanks 
+server_region	europe	
+	server_welcome_message   Two  blanks  stay   
+server_password 
+map_rotation_start_randomise   false
+	
+  # Above the first round 
+  !map_rotation   start  
+	map_name	SpanishFarm
+	game_mode   ArmyBattlefield  
+    round_time_minutes    20 
+
+  faction_attacking  French	
+  faction_defending		British
+	friendly_fire true   
+	damage_split	50
+
+	# Spawn A: attackers
+	spawn_override  A   ArmyLineInfantry	40 
+	spawn_override A Guard 10
+  population_verylow_playable   true  
+  population_low_playable	true
+	population_medium_playable true
+    population_high_playable true
+	!map_rotation	end	
+ 
+
+!map_rotation start 
+  map_name RandomWaters
+  game_mode NavalBattlefield
+  round_time_minutes 25
+  faction_attacking British
+  faction_defending French
+  ships_preset  37 
+  ships_spawn  Frigate50gun   2  British  0 
+	ships_spawn	Schooner8gun	1	French	4
+!map_rotation end 
+
+
+!map_rotation start
+map_name Oasis
+game_mode ArmyBattlefield
+round_time_minutes 20
+!map_rotation end
+
+  

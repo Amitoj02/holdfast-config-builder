@@ -1,0 +1,7 @@
+﻿friendly_fire true
+damage_split 50
+wave_spawn_time_seconds 15
+  spawn_immunity_timer  5
+population_medium_playable true
+population_high_playable true
+rc delayed 30 broadcast Halfway there

@@ -1,0 +1,4 @@
+!map_rotation start
+map_name Canyon
+game_mode ArmyBattlefield
+!map_rotation end

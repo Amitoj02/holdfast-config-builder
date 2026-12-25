@@ -1,0 +1,49 @@
+server_name Mod night
+server_region atlantis
+network_broadcast_mode HighAccuracy
+map_voting_enabled true
+map_voting_gameplay_modes ZombieHorde ArmyBattlefield NavalBattlefield
+
+# Round 1: MadeUpValley, Martians attacks
+!map_rotation start
+map_name MadeUpValley
+game_mode ZombieHorde
+round_time_minutes 20
+faction_attacking Martians
+faction_defending British
+conquest_max_tickets 500
+amount_of_rounds 3
+ships_preset 12
+ships_spawn Submarine 2 Martians 0
+spawn_override A JetpackInfantry 40
+spawn_override Alpha2 ArmyLineInfantry 4
+spawn_override 7 Guard 4
+!map_rotation end
+
+!map_rotation start
+map_name my_mod_map
+game_mode ArmyBattlefield
+round_time_minutes 20
+faction_attacking French
+faction_defending Venusians
+objects_override CannonBarrel 1.5 2.25 3 0 90 0
+!map_rotation end
+
+!map_rotation start
+map_name Caribbean
+game_mode NavalBattlefield
+round_time_minutes 25
+faction_attacking British
+faction_defending French
+ships_preset 37
+ships_spawn Submarine 2 British 0
+ships_spawn Frigate50gun 1 French
+!map_rotation end
+
+!map_rotation start
+map_name Archipelago
+game_mode FrontlinesOffensive
+round_time_minutes 25
+faction_attacking Allied
+faction_defending Central
+!map_rotation end

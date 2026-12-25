@@ -1,0 +1,2 @@
+map_voting_enabled false
+map_voting_duration 20

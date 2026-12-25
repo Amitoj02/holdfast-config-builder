@@ -1,0 +1,5 @@
+# Spawn A: attackers
+spawn_override A ArmyLineInfantry 40
+spawn_override A ArmyInfantryOfficer 1
+# Spawn B: defenders
+spawn_override B Guard 20

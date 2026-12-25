@@ -1,0 +1,6 @@
+# Shared by every event round. Change with care.
+friendly_fire true
+damage_split 50
+wave_spawn_time_seconds 15
+population_medium_playable true
+population_high_playable true

@@ -1,0 +1,17 @@
+﻿!map_rotation start
+map_name Sharpton
+game_mode ArmySiege
+round_time_minutes 25
+faction_attacking British
+faction_defending French
+!map_rotation end
+!map_rotation start
+map_name Canyon
+game_mode ArmyBattlefield
+round_time_minutes 20
+!map_rotation end
+!map_rotation start
+map_name Linburg
+game_mode ArmyAssault
+round_time_minutes 40
+!map_rotation end

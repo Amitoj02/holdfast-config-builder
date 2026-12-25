@@ -1,0 +1,36 @@
+map_name_override Shared by two rounds
+round_time_minutes 20
+reinforcements_per_faction 500
+wave_spawn_time_seconds 10
+wave_spawn_vehicle_time_seconds 20
+spawn_immunity_timer 5
+max_player_respawns -1
+allow_midround_spawning true
+faction_balancing true
+faction_balancing_discrepancy_amount 8
+allow_faction_switching true
+allow_spectating true
+minimum_players -1
+maximum_players 150
+friendly_fire true
+damage_split 50
+friendly_fire_melee_bounce false
+melee_weapons_only false
+conquest_tick_reward 3
+conquest_max_tickets 7500
+conquest_ticker_time_seconds 1
+conquest_tickets_per_capture 100
+conquest_territory_lock_time_seconds 0
+amount_of_rounds 5
+round_spawn_close_timer_seconds 30
+sappers_attacking_starting_materials 70
+sappers_defending_starting_materials 70
+# Spawn A: attackers
+spawn_override A ArmyLineInfantry 40
+spawn_override A Surgeon 4
+# Spawn B: defenders
+spawn_override B Guard 10
+population_verylow_playable false
+population_low_playable true
+population_medium_playable true
+population_high_playable true

@@ -1,0 +1,44 @@
+SERVER_NAME Loud and quiet
+Server_Region EUROPE
+network_broadcast_mode standard
+MAP_VOTING_ENABLED FALSE
+Map_Rotation_Start_Randomise True
+
+!MAP_ROTATION START
+MAP_NAME spanishfarm
+Game_Mode armybattlefield
+round_time_minutes 20
+faction_attacking french
+faction_defending british
+Friendly_Fire TRUE
+damage_split 50
+allow_spectating True
+ALLOW_FACTION_SWITCHING false
+spawn_override A armylineinfantry 40
+SPAWN_OVERRIDE A GUARD 10
+Population_VeryLow_Playable TRUE
+population_low_playable true
+POPULATION_MEDIUM_PLAYABLE False
+population_high_playable FALSE
+!Map_Rotation End
+
+!map_rotation start
+map_name CARIBBEAN
+game_mode navalbattlefield
+round_time_minutes 25
+faction_attacking BRITISH
+faction_defending FRENCH
+SHIPS_PRESET 37
+ships_spawn frigate50gun 2 british 0
+Ships_Spawn GUNBOAT 1 FRENCH 4
+!map_rotation end
+
+!map_rotation start
+map_name LinBurg
+game_mode ArmyConquest
+round_time_minutes 007
+faction_attacking pRuSsIaN
+faction_defending Russian
+conquest_max_tickets 05000
+conquest_tick_reward -0
+!map_rotation end

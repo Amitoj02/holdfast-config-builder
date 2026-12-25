@@ -1,0 +1,4 @@
+map_name FortSalettes
+game_mode ArmySiege
+faction_attacking french
+faction_defending british
